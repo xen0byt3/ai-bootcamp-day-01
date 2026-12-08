@@ -1,0 +1,52 @@
+[
+  {
+    "statement": "Artificial intelligence and machine learning mean exactly the same thing.",
+    "answer": "myth",
+    "explanation": "AI is the broader idea of computers doing tasks that seem intelligent. Machine learning is one way to build AI."
+  },
+  {
+    "statement": "Deep learning is a kind of machine learning that uses many layers to find patterns.",
+    "answer": "fact",
+    "explanation": "Those layers help a computer work with complex patterns in information."
+  },
+  {
+    "statement": "Generative AI can generate content such as text, pictures, and audio.",
+    "answer": "fact",
+    "explanation": "It uses patterns learned from data to generate outputs, which are not guaranteed to be original or correct."
+  },
+  {
+    "statement": "Every AI system can create stories, pictures, or other new content.",
+    "answer": "myth",
+    "explanation": "Some AI systems sort information, make predictions, or recognize patterns instead of creating content."
+  },
+  {
+    "statement": "AI has been studied for many decades, and today's tools build on earlier research.",
+    "answer": "fact",
+    "explanation": "AI did not begin with today's popular chat tools."
+  },
+  {
+    "statement": "AI research began only after chatbots became popular.",
+    "answer": "myth",
+    "explanation": "AI research and systems existed long before today’s popular chatbots."
+  },
+  {
+    "statement": "A fluent AI answer is always correct.",
+    "answer": "myth",
+    "explanation": "AI can produce answers that sound convincing but are wrong, so fluency alone does not prove accuracy."
+  },
+  {
+    "statement": "AI can make mistakes, so people should check important results.",
+    "answer": "fact",
+    "explanation": "AI may give incorrect or incomplete answers."
+  },
+  {
+    "statement": "At work, AI can help with tasks like drafting, sorting information, and summarizing.",
+    "answer": "fact",
+    "explanation": "These tools can assist with routine tasks, while people guide and review the work."
+  },
+  {
+    "statement": "When people use AI at work, they no longer need to review its results.",
+    "answer": "myth",
+    "explanation": "People should check AI results, especially before using them for important work."
+  }
+]

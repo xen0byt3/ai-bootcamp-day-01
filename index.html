@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6d42c8">
+  <title>AI Myth or Fact</title>
+  <style>
+    /* These colors and sizes keep the page bright, readable, and easy to tap. */
+    :root {
+      color-scheme: light;
+      --purple: #6d42c8;
+      --purple-dark: #4c2c98;
+      --purple-pale: #f2edff;
+      --ink: #211a32;
+      --muted: #665e75;
+      --line: #e8e1f4;
+      --green: #16734c;
+      --green-pale: #e9f8f0;
+      --red: #a53a4a;
+      --red-pale: #fff0f1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 10% 5%, #e5dcff 0, transparent 30rem),
+        #f8f6fc;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button { font: inherit; }
+    [hidden] { display: none !important; }
+
+    .app {
+      width: min(100%, 760px);
+      margin: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--purple-dark);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--purple);
+      color: white;
+      font-size: 0.9rem;
+      letter-spacing: -0.05em;
+    }
+
+    .panel {
+      padding: clamp(24px, 6vw, 48px);
+      border: 1px solid rgba(109, 66, 200, 0.12);
+      border-radius: 28px;
+      background: white;
+      box-shadow: 0 20px 60px rgba(57, 37, 98, 0.11);
+    }
+
+    h1, h2, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    .intro {
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .score-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--purple-pale);
+      color: var(--purple-dark);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 10px;
+      overflow: hidden;
+      margin-bottom: 30px;
+      border-radius: 99px;
+      background: #eee9f7;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #8d68df, var(--purple));
+      transition: width 220ms ease;
+    }
+
+    .question-label {
+      margin-bottom: 12px;
+      color: var(--purple);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .statement {
+      margin-bottom: 30px;
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .answer-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .answer-button {
+      min-height: 76px;
+      padding: 18px 22px;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      color: var(--purple-dark);
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+      transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+
+    .answer-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--purple);
+      background: var(--purple-pale);
+    }
+
+    .answer-button:focus-visible,
+    .primary-button:focus-visible,
+    .secondary-button:focus-visible {
+      outline: 4px solid #c7b2ff;
+      outline-offset: 3px;
+    }
+
+    .answer-button:disabled { cursor: default; }
+    .answer-button.is-correct-answer {
+      border-color: var(--green);
+      background: var(--green-pale);
+      color: var(--green);
+    }
+
+    .answer-button.is-wrong-answer {
+      border-color: var(--red);
+      background: var(--red-pale);
+      color: var(--red);
+    }
+
+    .feedback {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      line-height: 1.55;
+    }
+
+    .feedback.is-correct {
+      background: var(--green-pale);
+      color: #125b3d;
+    }
+
+    .feedback.is-wrong {
+      background: var(--red-pale);
+      color: #782c39;
+    }
+
+    .feedback-title {
+      margin-bottom: 5px;
+      font-weight: 850;
+    }
+
+    .feedback-copy { margin-bottom: 0; }
+
+    .primary-button,
+    .secondary-button {
+      width: 100%;
+      min-height: 58px;
+      margin-top: 20px;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 800;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+
+    .primary-button {
+      background: var(--purple);
+      color: white;
+    }
+
+    .primary-button:hover {
+      transform: translateY(-1px);
+      background: var(--purple-dark);
+    }
+
+    .secondary-button {
+      border: 2px solid var(--line);
+      background: white;
+      color: var(--purple-dark);
+    }
+
+    .secondary-button:hover { background: var(--purple-pale); }
+
+    .centered-state { text-align: center; }
+    .centered-state p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .final-score {
+      margin: 24px 0 12px;
+      color: var(--purple-dark);
+      font-size: clamp(2.5rem, 10vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .error-note {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #fff7e8;
+      color: #624515;
+      font-size: 0.95rem !important;
+      text-align: left;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 14px; }
+      .panel { border-radius: 22px; }
+      .answer-buttons { grid-template-columns: 1fr; }
+      .answer-button { min-height: 68px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- The small badge gives the page a friendly title. -->
+    <div class="brand" aria-label="AI Myth or Fact">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span>AI Myth or Fact</span>
+    </div>
+
+    <!-- This message is shown while the browser reads data.json. -->
+    <section id="loading-view" class="panel centered-state" role="status">
+      <h1>Getting your questions ready</h1>
+      <p>Just a moment while we load the quiz.</p>
+    </section>
+
+    <!-- If the data file is missing or incorrect, explain how to fix it. -->
+    <section id="error-view" class="panel centered-state" role="alert" hidden>
+      <h1>We couldn't load the quiz</h1>
+      <p>Please check that <strong>data.json</strong> is in the same folder as this page and that it contains valid quiz questions.</p>
+      <p class="error-note">Tip: open this page through a local web server, then refresh it. Browsers usually block data files when a page is opened directly from your computer.</p>
+      <button id="retry-button" class="secondary-button" type="button">Try again</button>
+    </section>
+
+    <!-- The quiz shows one question, progress, score, and answer feedback. -->
+    <section id="game-view" class="panel" aria-labelledby="page-title" hidden>
+      <h1 id="page-title">Can you spot the myth?</h1>
+      <p class="intro">Read each statement and choose whether it is a myth or a fact.</p>
+
+      <div class="status-row">
+        <span id="question-count">Question 1 of 10</span>
+        <span id="score-count" class="score-pill">Score: 0</span>
+      </div>
+      <div
+        id="progress-track"
+        class="progress-track"
+        role="progressbar"
+        aria-label="Quiz progress"
+        aria-valuemin="0"
+        aria-valuemax="10"
+        aria-valuenow="0"
+      >
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <p class="question-label">Myth or fact?</p>
+      <h2 id="statement" class="statement" tabindex="-1"></h2>
+
+      <div class="answer-buttons" aria-label="Choose your answer">
+        <button class="answer-button" type="button" data-answer="myth" aria-pressed="false">MYTH</button>
+        <button class="answer-button" type="button" data-answer="fact" aria-pressed="false">FACT</button>
+      </div>
+
+      <div id="feedback" class="feedback" aria-live="polite" hidden>
+        <p id="feedback-title" class="feedback-title"></p>
+        <p id="explanation" class="feedback-copy"></p>
+      </div>
+      <button id="next-button" class="primary-button" type="button" hidden>Next question</button>
+    </section>
+
+    <!-- The results view appears after the last question. -->
+    <section id="results-view" class="panel centered-state" aria-labelledby="results-title" hidden>
+      <h1 id="results-title">Quiz complete!</h1>
+      <div id="final-score" class="final-score">0 out of 0</div>
+      <p id="final-message"></p>
+      <button id="play-again-button" class="primary-button" type="button">Play again</button>
+    </section>
+  </main>
+
+  <script>
+    // Keep the quiz data and current score in memory while the page is open.
+    let allQuestions = [];
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+
+    const loadingView = document.getElementById("loading-view");
+    const errorView = document.getElementById("error-view");
+    const gameView = document.getElementById("game-view");
+    const resultsView = document.getElementById("results-view");
+    const questionCount = document.getElementById("question-count");
+    const scoreCount = document.getElementById("score-count");
+    const progressTrack = document.getElementById("progress-track");
+    const progressFill = document.getElementById("progress-fill");
+    const statement = document.getElementById("statement");
+    const answerButtons = Array.from(document.querySelectorAll(".answer-button"));
+    const feedback = document.getElementById("feedback");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const explanation = document.getElementById("explanation");
+    const nextButton = document.getElementById("next-button");
+    const finalScore = document.getElementById("final-score");
+    const finalMessage = document.getElementById("final-message");
+
+    // Mix up a copy of the questions so the original data stays untouched.
+    function shuffle(items) {
+      const mixed = items.slice();
+      for (let i = mixed.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
+      }
+      return mixed;
+    }
+
+    // Check that every question has the three fields the game needs.
+    function isValidQuestion(item) {
+      return item &&
+        typeof item.statement === "string" &&
+        item.statement.trim() !== "" &&
+        (item.answer === "myth" || item.answer === "fact") &&
+        typeof item.explanation === "string" &&
+        item.explanation.trim() !== "";
+    }
+
+    // Read data.json from the same folder as this page.
+    async function loadQuestions() {
+      loadingView.hidden = false;
+      errorView.hidden = true;
+      gameView.hidden = true;
+      resultsView.hidden = true;
+
+      try {
+        const response = await fetch("./data.json");
+        if (!response.ok) {
+          throw new Error("The question file could not be found.");
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data) || data.length === 0 || !data.every(isValidQuestion)) {
+          throw new Error("The question file does not have the expected format.");
+        }
+
+        allQuestions = data;
+        startGame();
+      } catch (error) {
+        loadingView.hidden = true;
+        errorView.hidden = false;
+      }
+    }
+
+    // Start a fresh round with a new shuffled order and a score of zero.
+    function startGame() {
+      questions = shuffle(allQuestions);
+      currentIndex = 0;
+      score = 0;
+      loadingView.hidden = true;
+      errorView.hidden = true;
+      resultsView.hidden = true;
+      gameView.hidden = false;
+      showQuestion();
+    }
+
+    // Put the current question and progress on the screen.
+    function showQuestion() {
+      const question = questions[currentIndex];
+      questionCount.textContent = "Question " + (currentIndex + 1) + " of " + questions.length;
+      scoreCount.textContent = "Score: " + score;
+      progressTrack.setAttribute("aria-valuemax", String(questions.length));
+      progressTrack.setAttribute("aria-valuenow", String(currentIndex + 1));
+      progressFill.style.width = ((currentIndex + 1) / questions.length * 100) + "%";
+      statement.textContent = question.statement;
+      feedback.hidden = true;
+      nextButton.hidden = true;
+
+      answerButtons.forEach(function (button) {
+        button.disabled = false;
+        button.classList.remove("is-correct-answer", "is-wrong-answer");
+        button.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    // Check the choice, update the score, and show a short explanation.
+    function chooseAnswer(event) {
+      const chosenButton = event.currentTarget;
+      const chosenAnswer = chosenButton.dataset.answer;
+      const correctAnswer = questions[currentIndex].answer;
+      const isCorrect = chosenAnswer === correctAnswer;
+
+      if (isCorrect) {
+        score += 1;
+      }
+
+      answerButtons.forEach(function (button) {
+        button.disabled = true;
+        if (button.dataset.answer === correctAnswer) {
+          button.classList.add("is-correct-answer");
+        }
+      });
+
+      chosenButton.setAttribute("aria-pressed", "true");
+      if (!isCorrect) {
+        chosenButton.classList.add("is-wrong-answer");
+      }
+
+      scoreCount.textContent = "Score: " + score;
+      feedback.className = "feedback " + (isCorrect ? "is-correct" : "is-wrong");
+      feedbackTitle.textContent = isCorrect ? "That's right!" : "Not quite!";
+      explanation.textContent = questions[currentIndex].explanation;
+      feedback.hidden = false;
+      nextButton.textContent = currentIndex === questions.length - 1 ? "See my score" : "Next question";
+      nextButton.hidden = false;
+      nextButton.focus();
+    }
+
+    // Move forward, or show the final score after the last question.
+    function goToNextQuestion() {
+      currentIndex += 1;
+      if (currentIndex < questions.length) {
+        showQuestion();
+        statement.focus();
+      } else {
+        showResults();
+      }
+    }
+
+    // Pick a friendly message that fits the player's score.
+    function showResults() {
+      gameView.hidden = true;
+      resultsView.hidden = false;
+      finalScore.textContent = score + " out of " + questions.length;
+
+      const percent = score / questions.length;
+      if (percent === 1) {
+        finalMessage.textContent = "Perfect score! You know your AI facts.";
+      } else if (percent >= 0.7) {
+        finalMessage.textContent = "Great work! You spotted most of the myths and facts.";
+      } else {
+        finalMessage.textContent = "Good try! Play again and see what you remember.";
+      }
+
+      document.getElementById("play-again-button").focus();
+    }
+
+    // Connect the buttons to the quiz actions.
+    answerButtons.forEach(function (button) {
+      button.addEventListener("click", chooseAnswer);
+    });
+    nextButton.addEventListener("click", goToNextQuestion);
+    document.getElementById("play-again-button").addEventListener("click", startGame);
+    document.getElementById("retry-button").addEventListener("click", loadQuestions);
+
+    // Load the quiz as soon as the page is ready.
+    loadQuestions();
+  </script>
+</body>
+</html>
