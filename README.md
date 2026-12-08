@@ -18,5 +18,5 @@ AI Prompting for Automation Workflow Fundamentals.
 
 ## Live demo
 
-- Live link: [your Vercel URL, add after Part E]
+- Live link: [[your Vercel URL, add after Part E]](https://ai-bootcamp-day-01.vercel.app/)
 - Survey: [Share your feedback](https://forms.gle/VSWqGbPSuFSBcju79)
